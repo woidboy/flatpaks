@@ -1,0 +1,31 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+    paths: [aetherpak.yaml, "apps/**"]
+  workflow_dispatch:
+    inputs:
+      app:
+        description: "Rebuild only this app ID (empty: every changed app)"
+        default: ""
+      base-sha:
+        description: "Build what changed since this commit (empty: everything)"
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: aetherpak/actions/.github/workflows/publish.yml@v3
+    with:
+      config: aetherpak.yaml
+      remote-name: woidboy
+      app: ${{ inputs.app || '' }}
+      base-sha: ${{ inputs.base-sha || '' }}
+    secrets:
+      gpg-private-key: ${{ secrets.AETHERPAK_GPG_KEY }}

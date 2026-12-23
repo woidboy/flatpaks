@@ -1,0 +1,35 @@
+{
+  "id": "io.github.woidboy.Cardholder",
+  "runtime": "org.gnome.Platform",
+  "runtime-version": "51",
+  "sdk": "org.gnome.Sdk",
+  "command": "cardholder",
+  "finish-args": [
+    "--share=ipc",
+    "--socket=wayland",
+    "--socket=fallback-x11",
+    "--device=dri"
+  ],
+  "cleanup": [
+    "/include",
+    "/lib/pkgconfig",
+    "/share/pkgconfig",
+    "*.la",
+    "*.a"
+  ],
+  "modules": [
+    "python3-modules.json",
+    {
+      "name": "cardholder",
+      "buildsystem": "meson",
+      "config-opts": ["--buildtype=release"],
+      "sources": [
+        {
+          "type": "git",
+          "url": "https://github.com/woidboy/cardholder.git",
+          "commit": "e518dcab16381cfe995a5bda61b6ac89229e0f28"
+        }
+      ]
+    }
+  ]
+}

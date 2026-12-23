@@ -1,0 +1,63 @@
+repo_title: "woidboy's apps"
+repo_homepage: https://github.com/woidboy
+
+# To offer a phone-only app on the desktop too, add x86_64 to its arches.
+apps:
+  - id: io.github.woidboy.Paperlight
+    manifest: apps/io.github.woidboy.Paperlight/io.github.woidboy.Paperlight.yml
+    runtime: org.gnome.Platform
+    runtime-version: "51"
+    arches: [aarch64]
+
+  - id: io.github.woidboy.Cardholder
+    manifest: apps/io.github.woidboy.Cardholder/io.github.woidboy.Cardholder.json
+    runtime: org.gnome.Platform
+    runtime-version: "51"
+    arches: [aarch64]
+
+  - id: io.github.woidboy.Morsel
+    manifest: apps/io.github.woidboy.Morsel/io.github.woidboy.Morsel.yml
+    runtime: org.gnome.Platform
+    runtime-version: "51"
+    arches: [aarch64]
+
+  - id: io.github.woidboy.Owed
+    manifest: apps/io.github.woidboy.Owed/io.github.woidboy.Owed.yml
+    runtime: org.gnome.Platform
+    runtime-version: "51"
+    arches: [aarch64]
+
+  - id: io.github.woidboy.TripPurse
+    manifest: apps/io.github.woidboy.TripPurse/io.github.woidboy.TripPurse.yml
+    runtime: org.gnome.Platform
+    runtime-version: "51"
+    arches: [x86_64, aarch64]
+
+  # Not built here: these use the bundles attached to each app's newest GitHub
+  # release. sync.py updates the URLs and checksums.
+  - id: io.github.woidboy.Tododay
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/tododay/releases/download/v0.1.1/tododay-x86_64.flatpak
+        sha256: "57f75895f6b5931399fce3438d9da4549654154186bc722ecc5e9b926b60360f"
+      aarch64:
+        url: https://github.com/woidboy/tododay/releases/download/v0.1.1/tododay-aarch64.flatpak
+        sha256: "d4393f77bf37b8c90a1460302dd8d01b8b54715d970a7f35e2157b728012a4c1"
+
+  - id: io.github.woidboy.Stave
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/stave/releases/download/v0.1.1/stave-x86_64.flatpak
+        sha256: "ea1d88f7d0ffb49b078b18b451a2807d5d250a850defeec446dcc091a84c71a3"
+      aarch64:
+        url: https://github.com/woidboy/stave/releases/download/v0.1.1/stave-aarch64.flatpak
+        sha256: "974441287018a81173175b8ec073177660c86c327faaa9ff95d7d09d2daaf9a5"
+
+  - id: io.github.woidboy.Pitchfork
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/pitchfork/releases/download/v1.0.1/pitchfork-v1.0.1-x86_64.flatpak
+        sha256: "b7776dd5652d6443d8d34704c8a2b5265b2a203d969f83d664cfe52dc143d0b0"
+      aarch64:
+        url: https://github.com/woidboy/pitchfork/releases/download/v1.0.1/pitchfork-v1.0.1-aarch64.flatpak
+        sha256: "e9866966ce602e6bd2df28ca57e0ae6dc4c469e435e35ff379f08178fb97cc12"

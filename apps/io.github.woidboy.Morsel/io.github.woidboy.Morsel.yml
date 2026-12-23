@@ -1,0 +1,23 @@
+id: io.github.woidboy.Morsel
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: morsel
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Only for the Open Food Facts search; everything else works offline.
+  - --share=network
+
+modules:
+  # Pure Python with the runtime's GTK, libadwaita and PyGObject: nothing else
+  # to build.
+  - name: morsel
+    buildsystem: meson
+    sources:
+      - type: git
+        url: https://github.com/woidboy/morsel.git
+        commit: 51aaa60adb471714219833ce37b6e89c2787cfdf
