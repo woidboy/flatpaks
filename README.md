@@ -1,7 +1,58 @@
 # woidboy's Flatpak apps
 
-Install from <https://woidboy.github.io/flatpaks/>. Updates then arrive through
-`flatpak update` or GNOME Software.
+My GNOME apps as a Flatpak repository. Add it once, and `flatpak update` or
+GNOME Software keeps the apps up to date.
+
+| App | ID | Phone (aarch64) | PC (x86_64) |
+|---|---|---|---|
+| [Cardholder](https://github.com/woidboy/cardholder) | `io.github.woidboy.Cardholder` | yes | no |
+| [Morsel](https://github.com/woidboy/morsel) | `io.github.woidboy.Morsel` | yes | no |
+| [Owed](https://github.com/woidboy/owed) | `io.github.woidboy.Owed` | yes | no |
+| [Paperlight](https://github.com/woidboy/paperlight) | `io.github.woidboy.Paperlight` | yes | no |
+| [Pitchfork](https://github.com/woidboy/pitchfork) | `io.github.woidboy.Pitchfork` | yes | yes |
+| [Stave](https://github.com/woidboy/stave) | `io.github.woidboy.Stave` | yes | yes |
+| [Tododay](https://github.com/woidboy/tododay) | `io.github.woidboy.Tododay` | yes | yes |
+| [Trip Purse](https://github.com/woidboy/trippurse) | `io.github.woidboy.TripPurse` | yes | yes |
+
+## Add the repository
+
+The apps use the GNOME runtime from Flathub, so add Flathub first if you don't
+have it:
+
+```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+Then add this repository. With Flatpak 1.17 or newer (see `flatpak --version`):
+
+```bash
+flatpak remote-add --user --if-not-exists \
+  --signature-lookaside=https://woidboy.github.io/flatpaks/sigs \
+  woidboy https://woidboy.github.io/flatpaks/woidboy.flatpakrepo
+```
+
+With an older Flatpak, which can't check this repository's signatures:
+
+```bash
+flatpak remote-add --user --if-not-exists --no-gpg-verify \
+  woidboy oci+https://woidboy.github.io/flatpaks
+```
+
+## Install and update
+
+```bash
+flatpak remote-ls --user woidboy                          # list the apps
+flatpak install --user woidboy io.github.woidboy.Stave    # install one
+flatpak update                                            # update everything
+```
+
+If you installed an app from a downloaded `.flatpak` file before, uninstall that
+copy first, because it doesn't get updates from here. Your data is kept as long
+as you don't use `--delete-data`:
+
+```bash
+flatpak uninstall io.github.woidboy.Stave
+```
 
 ## How it works
 
