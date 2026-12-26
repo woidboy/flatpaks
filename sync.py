@@ -22,7 +22,7 @@ BUILT = {
     "owed": "io.github.woidboy.Owed",
     "trippurse": "io.github.woidboy.TripPurse",
 }
-RELEASED = ["tododay", "stave", "pitchfork"]
+RELEASED = ["tododay", "stave", "pitchfork", "robuddy"]
 
 ROOT = Path(__file__).resolve().parent
 YAML_DIR = re.compile(r"^( *)- type: dir\n +path: \.\./\.\.[ \t]*$", re.M)

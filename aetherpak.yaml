@@ -61,3 +61,12 @@ apps:
       aarch64:
         url: https://github.com/woidboy/pitchfork/releases/download/v1.0.1/pitchfork-v1.0.1-aarch64.flatpak
         sha256: "e9866966ce602e6bd2df28ca57e0ae6dc4c469e435e35ff379f08178fb97cc12"
+
+  - id: io.github.woidboy.Robuddy
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/robuddy/releases/download/v0.1.0/robuddy-v0.1.0-x86_64.flatpak
+        sha256: "2100f42996be232be6560ae6b79c3375415f19f3b29cc468b94089034f900ce0"
+      aarch64:
+        url: https://github.com/woidboy/robuddy/releases/download/v0.1.0/robuddy-v0.1.0-aarch64.flatpak
+        sha256: "6866cf65006a3d2b84060ed2160660e3eb1f5769348124382e929382225246ef"

@@ -10,6 +10,7 @@ GNOME Software keeps the apps up to date.
 | [Owed](https://github.com/woidboy/owed) | `io.github.woidboy.Owed` | yes | no |
 | [Paperlight](https://github.com/woidboy/paperlight) | `io.github.woidboy.Paperlight` | yes | no |
 | [Pitchfork](https://github.com/woidboy/pitchfork) | `io.github.woidboy.Pitchfork` | yes | yes |
+| [Robuddy](https://github.com/woidboy/robuddy) | `io.github.woidboy.Robuddy` | yes | yes |
 | [Stave](https://github.com/woidboy/stave) | `io.github.woidboy.Stave` | yes | yes |
 | [Tododay](https://github.com/woidboy/tododay) | `io.github.woidboy.Tododay` | yes | yes |
 | [Trip Purse](https://github.com/woidboy/trippurse) | `io.github.woidboy.TripPurse` | yes | yes |
@@ -57,8 +58,8 @@ flatpak uninstall io.github.woidboy.Stave
 ## How it works
 
 - `sync.yml` checks the app repositories every hour. Paperlight, Cardholder,
-  Morsel, Owed and Trip Purse follow their `main` branch; Tododay, Stave and
-  Pitchfork follow their newest GitHub release.
+  Morsel, Owed and Trip Purse follow their `main` branch; Tododay, Stave,
+  Pitchfork and Robuddy follow their newest GitHub release.
 - `publish.yml` builds the apps that changed and publishes them with
   [AetherPak](https://github.com/aetherpak/actions).
 
