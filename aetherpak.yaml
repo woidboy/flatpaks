@@ -65,8 +65,8 @@ apps:
   - id: io.github.woidboy.Robuddy
     bundles:
       x86_64:
-        url: https://github.com/woidboy/robuddy/releases/download/v0.1.0/robuddy-v0.1.0-x86_64.flatpak
-        sha256: "2100f42996be232be6560ae6b79c3375415f19f3b29cc468b94089034f900ce0"
+        url: https://github.com/woidboy/robuddy/releases/download/v0.3.0/robuddy-v0.3.0-x86_64.flatpak
+        sha256: "92caa4c259fcd70727650021e46898097b25e2edb6d87d1d5ecd123cd1c1cc34"
       aarch64:
-        url: https://github.com/woidboy/robuddy/releases/download/v0.1.0/robuddy-v0.1.0-aarch64.flatpak
-        sha256: "6866cf65006a3d2b84060ed2160660e3eb1f5769348124382e929382225246ef"
+        url: https://github.com/woidboy/robuddy/releases/download/v0.3.0/robuddy-v0.3.0-aarch64.flatpak
+        sha256: "bd74f84a2a88ddd10b84aaf6a2b5cf1a1e185579889e1eb560d0fac5c9d4dc23"
