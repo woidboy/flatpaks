@@ -92,5 +92,5 @@ apps:
   - id: io.github.woidboy.Dicepad
     bundles:
       aarch64:
-        url: https://github.com/woidboy/dicepad/releases/download/v0.1.0/dicepad-aarch64.flatpak
-        sha256: "adcf1f4178e90a079578980a0084fd2e4b82a1d8ddf087db7e68adf6e2ff313c"
+        url: https://github.com/woidboy/dicepad/releases/download/v0.1.1/dicepad-aarch64.flatpak
+        sha256: "f427266603ffbc67fd89ac38d837196d580ded93f8ceabf411e5cd99a3b237e1"
