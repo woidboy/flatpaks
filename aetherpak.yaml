@@ -70,3 +70,12 @@ apps:
       aarch64:
         url: https://github.com/woidboy/robuddy/releases/download/v0.3.0/robuddy-v0.3.0-aarch64.flatpak
         sha256: "bd74f84a2a88ddd10b84aaf6a2b5cf1a1e185579889e1eb560d0fac5c9d4dc23"
+
+  - id: io.github.woidboy.Shoebox
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/shoebox/releases/download/v0.1.0/shoebox-0.1.0-x86_64.flatpak
+        sha256: "57d40580673bae8408133ad31c9f44de42c0851029460d29106a08ad3e0f6bf5"
+      aarch64:
+        url: https://github.com/woidboy/shoebox/releases/download/v0.1.0/shoebox-0.1.0-aarch64.flatpak
+        sha256: "5defd2f02d09061fc073909ad2f8d058c6cfbb5b63e4586e011402225e7d570b"

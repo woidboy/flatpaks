@@ -22,7 +22,7 @@ BUILT = {
     "owed": "io.github.woidboy.Owed",
     "trippurse": "io.github.woidboy.TripPurse",
 }
-RELEASED = ["tododay", "stave", "pitchfork", "robuddy"]
+RELEASED = ["tododay", "stave", "pitchfork", "robuddy", "shoebox"]
 
 ROOT = Path(__file__).resolve().parent
 YAML_DIR = re.compile(r"^( *)- type: dir\n +path: \.\./\.\.[ \t]*$", re.M)
@@ -71,7 +71,7 @@ def sync_released(repo):
         prefix, old_tag, name, middle = match.groups()
         if old_tag == tag:
             return match.group(0)
-        name = name.replace(old_tag, tag)  # some file names contain the tag
+        name = name.replace(old_tag[1:], tag[1:])  # some file names contain the version
         with urllib.request.urlopen(f"{OWNER}/{repo}/releases/download/{tag}/{name}") as f:
             digest = hashlib.sha256(f.read()).hexdigest()
         return f'{prefix}{tag}/{name}{middle}"{digest}"'
