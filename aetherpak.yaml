@@ -79,3 +79,18 @@ apps:
       aarch64:
         url: https://github.com/woidboy/shoebox/releases/download/v0.1.0/shoebox-0.1.0-aarch64.flatpak
         sha256: "5defd2f02d09061fc073909ad2f8d058c6cfbb5b63e4586e011402225e7d570b"
+
+  - id: io.github.woidboy.Docpaid
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/docpaid/releases/download/v0.1.0/docpaid-x86_64.flatpak
+        sha256: "e51f5271fb78dc1538c3cc9c5c8a94ff63f7f038bcc10faddc58ad6b2b68ed89"
+      aarch64:
+        url: https://github.com/woidboy/docpaid/releases/download/v0.1.0/docpaid-aarch64.flatpak
+        sha256: "9622e0f03d0a5f95c33e0d88d29304ad91fd0f0e5b0d2425a16c58a030dd8835"
+
+  - id: io.github.woidboy.Dicepad
+    bundles:
+      aarch64:
+        url: https://github.com/woidboy/dicepad/releases/download/v0.1.0/dicepad-aarch64.flatpak
+        sha256: "adcf1f4178e90a079578980a0084fd2e4b82a1d8ddf087db7e68adf6e2ff313c"
