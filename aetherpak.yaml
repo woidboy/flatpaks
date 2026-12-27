@@ -21,12 +21,6 @@ apps:
     runtime-version: "51"
     arches: [aarch64]
 
-  - id: io.github.woidboy.Owed
-    manifest: apps/io.github.woidboy.Owed/io.github.woidboy.Owed.yml
-    runtime: org.gnome.Platform
-    runtime-version: "51"
-    arches: [aarch64]
-
   - id: io.github.woidboy.TripPurse
     manifest: apps/io.github.woidboy.TripPurse/io.github.woidboy.TripPurse.yml
     runtime: org.gnome.Platform
@@ -35,6 +29,12 @@ apps:
 
   # Not built here: these use the bundles attached to each app's newest GitHub
   # release. sync.py updates the URLs and checksums.
+  - id: io.github.woidboy.Owed
+    bundles:
+      aarch64:
+        url: https://github.com/woidboy/owed/releases/download/v0.1.0/owed-0.1.0-aarch64.flatpak
+        sha256: "e00ab168cd9a9f350b7af8caa0a8d877e65da629f5106396f4030e09531c7676"
+
   - id: io.github.woidboy.Tododay
     bundles:
       x86_64:

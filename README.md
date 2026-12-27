@@ -61,8 +61,8 @@ flatpak uninstall io.github.woidboy.Stave
 ## How it works
 
 - `sync.yml` checks the app repositories every hour. Paperlight, Cardholder,
-  Morsel, Owed and Trip Purse follow their `main` branch; Tododay, Stave,
-  Pitchfork, Robuddy, Shoebox, Docpaid and Dicepad follow their newest GitHub
+  Morsel and Trip Purse follow their `main` branch; Tododay, Stave, Pitchfork,
+  Robuddy, Shoebox, Docpaid, Dicepad and Owed follow their newest GitHub
   release.
 - `publish.yml` builds the apps that changed and publishes them with
   [AetherPak](https://github.com/aetherpak/actions).
