@@ -32,17 +32,17 @@ apps:
   - id: io.github.woidboy.Hafenkino
     bundles:
       x86_64:
-        url: https://github.com/woidboy/hafenkino/releases/download/v0.1.0/hafenkino-x86_64.flatpak
-        sha256: "82d477130dc18629926df91ab83d08ed9c6dd4c81b63ba994e0a1614bb3cef04"
+        url: https://github.com/woidboy/hafenkino/releases/download/v0.1.1/hafenkino-x86_64.flatpak
+        sha256: "ad1cd34fce907395afd557cda9e867e8c7c1de91376ebc72ad9d27c756ffcc43"
       aarch64:
-        url: https://github.com/woidboy/hafenkino/releases/download/v0.1.0/hafenkino-aarch64.flatpak
-        sha256: "f35b6ff75969a9010cb9d9c969c715c9bc61f1657b5fd4255f6a7a9c6939370c"
+        url: https://github.com/woidboy/hafenkino/releases/download/v0.1.1/hafenkino-aarch64.flatpak
+        sha256: "94ce4f16b334ac0d0e8b5cb71d6fc505bb5664a6ed5126833d4ba24b914f8519"
 
   - id: io.github.woidboy.Owed
     bundles:
       aarch64:
-        url: https://github.com/woidboy/owed/releases/download/v0.1.0/owed-0.1.0-aarch64.flatpak
-        sha256: "e00ab168cd9a9f350b7af8caa0a8d877e65da629f5106396f4030e09531c7676"
+        url: https://github.com/woidboy/owed/releases/download/v0.1.1/owed-0.1.1-aarch64.flatpak
+        sha256: "2603095021a2b96e9dffb82f074e704ccff242a9e5c81ba30b6c804d9439e9a1"
 
   - id: io.github.woidboy.Tododay
     bundles:
