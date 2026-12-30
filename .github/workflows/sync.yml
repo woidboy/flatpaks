@@ -16,20 +16,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - run: python3 sync.py
-      - name: Commit and publish what changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit what changed
         run: |
           git add -A
           if git diff --cached --quiet; then
-            echo "Everything is up to date."
+            echo "No new versions."
             exit 0
           fi
-          base=$(git rev-parse HEAD)
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update apps"
           git push
+      - name: Publish what isn't published yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Also covers updates whose earlier publish failed.
+          running=$(gh run list --workflow publish.yml --limit 20 --json status \
+            --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$running" != 0 ]; then
+            echo "A publish is already running; the next check looks again."
+            exit 0
+          fi
+          base=$(gh run list --workflow publish.yml --branch main --status success \
+            --limit 50 --json headSha,displayTitle \
+            --jq '[.[] | select(.displayTitle | startswith("Publish only ") | not)][0].headSha // ""')
+          if [ -n "$base" ] && git diff --quiet "$base" HEAD -- aetherpak.yaml apps; then
+            echo "Everything is published."
+            exit 0
+          fi
           # A push made by a workflow doesn't start other workflows.
-          gh workflow run publish.yml --ref main -f base-sha="$base"
+          gh workflow run publish.yml --ref main

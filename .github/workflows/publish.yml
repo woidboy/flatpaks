@@ -1,4 +1,5 @@
 name: Publish
+run-name: ${{ inputs.app && inputs.app != 'all' && format('Publish only {0}', inputs.app) || '' }}
 
 on:
   push:
@@ -7,10 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       app:
-        description: "Rebuild only this app ID (empty: every changed app)"
-        default: ""
-      base-sha:
-        description: "Build what changed since this commit (empty: everything)"
+        description: "An app ID, or 'all' (empty: everything not published yet)"
         default: ""
 
 permissions:
@@ -20,12 +18,38 @@ permissions:
   id-token: write
 
 jobs:
+  # Compare with the last successful run, not with the previous commit, so that
+  # an app whose publish failed is included again next time.
+  base:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    outputs:
+      sha: ${{ steps.find.outputs.sha }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APP: ${{ inputs.app }}
+        run: |
+          sha=0000000000000000000000000000000000000000
+          if [ "$APP" != all ]; then
+            found=$(gh run list --workflow publish.yml --branch main --status success \
+              --limit 50 --json headSha,displayTitle \
+              --jq '[.[] | select(.displayTitle | startswith("Publish only ") | not)][0].headSha // ""')
+            sha=${found:-$sha}
+          fi
+          echo "Last complete publish: $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
   publish:
+    needs: base
     uses: aetherpak/actions/.github/workflows/publish.yml@v3
     with:
       config: aetherpak.yaml
       remote-name: woidboy
-      app: ${{ inputs.app || '' }}
-      base-sha: ${{ inputs.base-sha || '' }}
+      app: ${{ inputs.app != 'all' && inputs.app || '' }}
+      base-sha: ${{ needs.base.outputs.sha }}
     secrets:
       gpg-private-key: ${{ secrets.AETHERPAK_GPG_KEY }}
