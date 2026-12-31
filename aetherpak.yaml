@@ -32,11 +32,11 @@ apps:
   - id: io.github.woidboy.Hafenkino
     bundles:
       x86_64:
-        url: https://github.com/woidboy/hafenkino/releases/download/v0.2.3/hafenkino-x86_64.flatpak
-        sha256: "aa00c2c59e712dab88569641db76fbcc9dc26818b9b9791c12ade4b4c4208037"
+        url: https://github.com/woidboy/hafenkino/releases/download/v0.2.4/hafenkino-x86_64.flatpak
+        sha256: "16b83488c683d7050912ae50a35cca0634d1b72db1d3963c02f9b14a6e582f0d"
       aarch64:
-        url: https://github.com/woidboy/hafenkino/releases/download/v0.2.3/hafenkino-aarch64.flatpak
-        sha256: "68f40d747e2c629a891d7a2ec89ead0f3f7103406d4f9abca4290a744d10245a"
+        url: https://github.com/woidboy/hafenkino/releases/download/v0.2.4/hafenkino-aarch64.flatpak
+        sha256: "4eb6cef7e463d748cccf29733c422c4b51e8ebfeca407b434f7c04d8e29c4b47"
 
   - id: io.github.woidboy.Owed
     bundles:
