@@ -22,7 +22,7 @@ BUILT = {
     "trippurse": "io.github.woidboy.TripPurse",
 }
 RELEASED = ["tododay", "stave", "pitchfork", "robuddy", "shoebox", "docpaid",
-            "dicepad", "owed", "hafenkino"]
+            "dicepad", "owed", "hafenkino", "klangzimmer"]
 
 ROOT = Path(__file__).resolve().parent
 YAML_DIR = re.compile(r"^( *)- type: dir\n +path: \.\./\.\.[ \t]*$", re.M)
@@ -58,9 +58,38 @@ def sync_built(repo, app_id):
     print(f"{repo}: {commit[:7]}")
 
 
+def download(repo, tag, name):
+    with urllib.request.urlopen(f"{OWNER}/{repo}/releases/download/{tag}/{name}") as f:
+        return f.read()
+
+
+def new_entry(repo, tag):
+    """Return the aetherpak.yaml entry for an app that isn't listed yet."""
+    app_id = f"io.github.woidboy.{repo.capitalize()}"
+    entry = ""
+    for arch in ("x86_64", "aarch64"):
+        for name in (f"{repo}-{arch}", f"{repo}-{tag}-{arch}", f"{repo}-{tag[1:]}-{arch}"):
+            try:
+                data = download(repo, tag, f"{name}.flatpak")
+            except urllib.error.HTTPError as error:
+                if error.code != 404:
+                    raise
+                continue
+            if app_id.encode() not in data:
+                raise SystemExit(f"{repo}: {name}.flatpak doesn't contain {app_id}")
+            entry += (f"      {arch}:\n"
+                      f"        url: {OWNER}/{repo}/releases/download/{tag}/{name}.flatpak\n"
+                      f'        sha256: "{hashlib.sha256(data).hexdigest()}"\n')
+            break
+    return entry and f"\n  - id: {app_id}\n    bundles:\n{entry}"
+
+
 def sync_released(repo):
     refs = git("ls-remote", "--tags", "--refs", f"{OWNER}/{repo}.git")
     versions = re.findall(r"refs/tags/v(\d+)\.(\d+)\.(\d+)$", refs, re.M)
+    if not versions:
+        print(f"{repo}: no release yet, trying again next time")
+        return
     tag = "v" + ".".join(map(str, max(tuple(map(int, v)) for v in versions)))
     config = ROOT / "aetherpak.yaml"
     pattern = re.compile(
@@ -72,8 +101,7 @@ def sync_released(repo):
         if old_tag == tag:
             return match.group(0)
         name = name.replace(old_tag[1:], tag[1:])  # some file names contain the version
-        with urllib.request.urlopen(f"{OWNER}/{repo}/releases/download/{tag}/{name}") as f:
-            digest = hashlib.sha256(f.read()).hexdigest()
+        digest = hashlib.sha256(download(repo, tag, name)).hexdigest()
         return f'{prefix}{tag}/{name}{middle}"{digest}"'
 
     try:
@@ -84,7 +112,11 @@ def sync_released(repo):
         print(f"{repo}: {tag} has no bundles yet, trying again next time")
         return
     if not count:
-        raise SystemExit(f"{repo}: no bundles found in aetherpak.yaml")
+        entry = new_entry(repo, tag)
+        if not entry:
+            print(f"{repo}: {tag} has no bundles yet, trying again next time")
+            return
+        text = text.rstrip("\n") + "\n" + entry
     config.write_text(text)
     print(f"{repo}: {tag}")
 

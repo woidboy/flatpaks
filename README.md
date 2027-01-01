@@ -9,6 +9,7 @@ GNOME Software keeps the apps up to date.
 | [Dicepad](https://github.com/woidboy/dicepad) | `io.github.woidboy.Dicepad` | yes | no |
 | [Docpaid](https://github.com/woidboy/docpaid) | `io.github.woidboy.Docpaid` | yes | yes |
 | [Hafenkino](https://github.com/woidboy/hafenkino) | `io.github.woidboy.Hafenkino` | yes | yes |
+| [Klangzimmer](https://github.com/woidboy/klangzimmer) | `io.github.woidboy.Klangzimmer` | yes | yes |
 | [Morsel](https://github.com/woidboy/morsel) | `io.github.woidboy.Morsel` | yes | no |
 | [Owed](https://github.com/woidboy/owed) | `io.github.woidboy.Owed` | yes | no |
 | [Paperlight](https://github.com/woidboy/paperlight) | `io.github.woidboy.Paperlight` | yes | no |
@@ -72,5 +73,9 @@ flatpak uninstall io.github.woidboy.Stave
 
 ## Add an app
 
-Add it to `BUILT` or `RELEASED` in `sync.py` and to `aetherpak.yaml`, then run the
-**Sync apps** workflow.
+If the app's GitHub releases contain Flatpak bundles, add its repository name to
+`RELEASED` in `sync.py`. The next check adds it to `aetherpak.yaml` and
+publishes it.
+
+To build an app here from its `main` branch instead, add it to `BUILT` in
+`sync.py` and to `aetherpak.yaml`, then run the **Sync apps** workflow.
