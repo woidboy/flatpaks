@@ -20,4 +20,4 @@ modules:
     sources:
       - type: git
         url: https://github.com/woidboy/morsel.git
-        commit: 51aaa60adb471714219833ce37b6e89c2787cfdf
+        commit: 0ee4b381370f3e27f4e1a781245f2c1b8503e06a
