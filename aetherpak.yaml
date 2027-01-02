@@ -103,3 +103,12 @@ apps:
       aarch64:
         url: https://github.com/woidboy/dicepad/releases/download/v0.1.1/dicepad-aarch64.flatpak
         sha256: "f427266603ffbc67fd89ac38d837196d580ded93f8ceabf411e5cd99a3b237e1"
+
+  - id: io.github.woidboy.Klangzimmer
+    bundles:
+      x86_64:
+        url: https://github.com/woidboy/klangzimmer/releases/download/v0.1.0/klangzimmer-x86_64.flatpak
+        sha256: "8e5937e137390d82eb7b45b95847eba846c8c6d3f802778918452f5967112a98"
+      aarch64:
+        url: https://github.com/woidboy/klangzimmer/releases/download/v0.1.0/klangzimmer-aarch64.flatpak
+        sha256: "258b986a3864cfd61829c426b4a7fd04785ee8279a87c6b329f158e096f158d6"
